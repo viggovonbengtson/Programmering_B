@@ -1,5 +1,6 @@
 var currentPage = '#page1'
-var shoot
+var canvas
+var move
 
 function setup(){
     
@@ -19,7 +20,7 @@ function setup(){
     
     friction = 0.99
     canvas = createCanvas(windowWidth, windowHeight)
-    shoot = new ShootingBall(160, 320, 80, null, 6, 12, '#c0392b', [true, true, true, true])
+    move = new MovingBall(160, 320, 80, null, 6, '#b33c3c', [true, true, true, true])
 
     
 }
@@ -29,22 +30,15 @@ function setup(){
 
 function draw(){
 
-    // ShootingBall
-    if(currentPage == '#page5'){
-        background('peachpuff')
-        clearDrive(shoot)
-        steer(shoot)
-        shoot.update()
-        shoot.constrain()
-        countHit(shoot, other)
-        shoot.bounce(other)
-        shoot.bullets.map(b => {
-            countHit(b, other)
-            b.bounce(other)
-        })
-        shoot.show()
+    
+        background('palegreen')
+        clearDrive(move)
+        steer(move)
+        move.update()
+        move.constrain()
+        move.show()
         showOther()
-    }
+    
 }
 
 function clearDrive(b){
@@ -124,4 +118,8 @@ function PlotGaze(GazeData) {
         currentPage = newPage
     }
 
+}
+
+function keyPressed(){
+if(keyCode == UP_ARROW || keyCode == DOWN_ARROW || keyCode == LEFT_ARROW || keyCode == RIGHT_ARROW) return false
 }
