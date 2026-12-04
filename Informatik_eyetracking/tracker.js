@@ -2,11 +2,14 @@ var currentPage = '#page1'
 var canvas
 var ball
 var move
+var pressedKey
+var left
 
 function setup(){
     
     select('#btnLeft').mousePressed(()=>{
         console.log('left')
+        keyIsDown(65)
     })
     select('#btnRight').mousePressed(()=>{
         console.log('right')
